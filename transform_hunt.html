@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3eaff">
+<title>Transform Hunt — Math Adventure</title>
+<style>
+:root{--ink:#42385c;--muted:#817795;--purple:#9b83d5;--pink:#f3a9c7;--blue:#a9c9ef;--mint:#a9dfd0;--cream:#fffaf4;--line:#e9e0f3;--shadow:0 14px 35px #7965a51a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(135deg,#f8efff,#eff7ff 55%,#fff3f7);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:15px;padding:12px 18px;font-weight:800;transition:.18s}button:hover{transform:translateY(-2px);filter:brightness(1.02)}button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.wrap{max-width:980px;margin:auto;padding:24px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:1000;font-size:clamp(20px,4vw,28px)}.logo{display:grid;place-items:center;width:44px;height:44px;border-radius:15px;background:#fff;box-shadow:var(--shadow);font-size:23px}.tag{background:#fff9;border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-size:12px;font-weight:800;color:var(--muted)}
+.card{background:#ffffffdf;border:1px solid #fff;border-radius:25px;padding:clamp(18px,4vw,32px);box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+.hero{text-align:center;max-width:720px;margin:28px auto}.hero h1{font-size:clamp(32px,7vw,54px);margin:8px 0;color:#69558f;letter-spacing:-1.5px}.hero p{color:var(--muted);line-height:1.6;margin:8px auto 22px;max-width:560px}.art{font-size:54px;letter-spacing:8px;margin:4px 0 8px}
+.field{display:block;text-align:left;max-width:420px;margin:0 auto 14px}.field span{display:block;font-size:13px;font-weight:800;margin:0 0 7px 4px}.field input{width:100%;padding:14px 15px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);outline:none}.field input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b83d522}
+.primary{background:linear-gradient(100deg,#a58cdb,#8eb8e9);color:white;box-shadow:0 8px 18px #9b83d544}.secondary{background:#f2ecfb;color:#705b98}.small{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}.stat b{display:block;font-size:22px;color:#735f9c}.stat span{font-size:11px;color:var(--muted);font-weight:800}
+.progress{height:9px;background:#eee8f7;border-radius:99px;overflow:hidden;margin:14px 0 22px}.progress div{height:100%;width:0;background:linear-gradient(90deg,#b79be8,#91c9e8);transition:width .3s}
+.question-head{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:13px;font-weight:800}.question{font-size:clamp(20px,4vw,27px);font-weight:900;line-height:1.35;text-align:center;margin:18px 0}.diagram{display:flex;justify-content:center;align-items:center;min-height:130px;margin:8px auto 18px;padding:10px;background:#faf7ff;border:1px dashed #d8c9ee;border-radius:18px;max-width:460px}.diagram svg{width:min(100%,330px);height:130px}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.answer{background:#fff;border:1.5px solid var(--line);color:var(--ink);min-height:58px}.answer.correct{background:#e6f8f0;border-color:#83cdb2;color:#276e56}.answer.wrong{background:#fff0f4;border-color:#e9a0b9;color:#98445f}.feedback{min-height:28px;text-align:center;font-weight:800;margin:14px 0 4px}.feedback.good{color:#328467}.feedback.bad{color:#b45c78}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}.leader{margin-top:18px}.leader h3{margin:0 0 10px}.score-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.pill{background:#f4effb;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:900}.result{text-align:center}.result .big{font-size:58px}.result h2{font-size:32px;margin:5px}.result p{color:var(--muted);line-height:1.5}.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+footer{text-align:center;color:#9b91aa;font-size:11px;margin:24px 0 0}
+@media(max-width:540px){.top{align-items:flex-start}.stats{gap:7px}.stat{padding:10px 5px}.answers{grid-template-columns:1fr}.bottom{align-items:stretch}.bottom button{flex:1}.card{border-radius:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand"><div class="logo">✦</div>Transform Hunt</div><div class="tag">MATH ADVENTURE · KELAS 9</div></header>
+  <main>
+    <section id="home" class="card hero">
+      <div class="art">△　◇　□</div>
+      <div class="tag">BELAJAR SAMBIL BERMAIN</div>
+      <h1>Transform Hunt</h1>
+      <p>Jelajahi dunia transformasi geometri! Jawab tantangan tentang translasi, refleksi, rotasi, dan dilatasi untuk mengumpulkan bintang.</p>
+      <label class="field"><span>Nama pemain</span><input id="playerName" maxlength="18" placeholder="Masukkan nama kamu" autocomplete="nickname"></label>
+      <button id="startBtn" class="primary">Mulai petualangan →</button>
+      <p class="small">Mode solo · 10 soal acak · Bisa dimainkan dari HP atau komputer.</p>
+      <div class="leader card" style="padding:16px;text-align:left">
+        <h3>🏆 Rekor di perangkat ini</h3><div id="homeScores"></div>
+        <p class="small">Rekor tersimpan di browser/perangkat yang digunakan.</p>
+      </div>
+    </section>
+
+    <section id="game" class="card hidden">
+      <div class="stats">
+        <div class="stat"><b id="score">0</b><span>SKOR</span></div>
+        <div class="stat"><b id="number">1/10</b><span>SOAL</span></div>
+        <div class="stat"><b id="streak">0</b><span>BERUNTUN</span></div>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <div class="question-head"><span id="topic">TRANSLASI</span><span id="playerLabel">Pemain</span></div>
+      <div id="question" class="question"></div>
+      <div id="diagram" class="diagram"></div>
+      <div id="answers" class="answers"></div>
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+      <div class="bottom"><span class="small" id="hint">Pilih satu jawaban yang paling tepat.</span><button id="nextBtn" class="primary" disabled>Soal berikutnya →</button></div>
+    </section>
+
+    <section id="finish" class="card result hidden">
+      <div class="big">🏅</div><div class="tag">PETUALANGAN SELESAI</div>
+      <h2 id="resultTitle">Kerja bagus!</h2><p id="resultText"></p>
+      <div class="stats" style="max-width:520px;margin:20px auto">
+        <div class="stat"><b id="finalScore">0</b><span>SKOR</span></div>
+        <div class="stat"><b id="finalCorrect">0/10</b><span>BENAR</span></div>
+        <div class="stat"><b id="finalBest">0</b><span>REKOR</span></div>
+      </div>
+      <div class="leader card" style="padding:16px;text-align:left;max-width:520px;margin:18px auto">
+        <h3>🏆 Rekor di perangkat ini</h3><div id="finalScores"></div>
+      </div>
+      <div class="result-actions"><button id="againBtn" class="primary">Main lagi ↻</button><button id="homeBtn" class="secondary">Kembali ke awal</button></div>
+    </section>
+  </main>
+  <footer>Transform Hunt · Matematika jadi petualangan ✦</footer>
+</div>
+<script>
+const TOTAL=10, $=id=>document.getElementById(id);
+let player='Pemain',questions=[],index=0,score=0,correct=0,streak=0,answered=false;
+const topics=['Translasi','Refleksi','Rotasi','Dilatasi'];
+const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[rand(0,a.length-1)];
+const fmt=(x,y)=>`(${x}, ${y})`;
+function makeQuestion(){
+  const type=rand(0,3),x=rand(-5,5),y=rand(-5,5),k=pick([2,3]),d=pick([90,180,270]);
+  let prompt,answer,explain,diagram='';
+  if(type===0){
+    const a=rand(-4,4),b=rand(-4,4);prompt=`Titik A${fmt(x,y)} ditranslasikan oleh T(${a}, ${b}). Di manakah bayangan A′?`;answer=fmt(x+a,y+b);explain=`Tambahkan koordinat: (${x}+${a}, ${y}+${b}) = ${answer}.`;diagram=svgPoint(x,y,x+a,y+b,'Translasi');
+  }else if(type===1){
+    const axis=pick(['sumbu X','sumbu Y']);let p=axis==='sumbu X'?fmt(x,-y):fmt(-x,y);prompt=`Titik B${fmt(x,y)} dicerminkan terhadap ${axis}. Koordinat B′ adalah …`;answer=p;explain=axis==='sumbu X'?'Refleksi sumbu X: (x, y) → (x, −y).':'Refleksi sumbu Y: (x, y) → (−x, y).';diagram=svgPoint(x,y,axis==='sumbu X'?x:-x,axis==='sumbu X'?-y:y,'Refleksi');
+  }else if(type===2){
+    const direction=pick(['90° berlawanan arah jarum jam','90° searah jarum jam','180°']);let p;
+    if(direction.startsWith('90° berlawanan'))p=fmt(-y,x);else if(direction.startsWith('90° searah'))p=fmt(y,-x);else p=fmt(-x,-y);
+    prompt=`Titik C${fmt(x,y)} dirotasi ${direction} dengan pusat O(0,0). Koordinat C′ adalah …`;answer=p;explain=direction.startsWith('90° berlawanan')?'Aturan rotasi 90° berlawanan arah jarum jam: (x, y) → (−y, x).':direction.startsWith('90° searah')?'Aturan rotasi 90° searah jarum jam: (x, y) → (y, −x).':'Rotasi 180°: (x, y) → (−x, −y).';diagram=svgPoint(x,y,...p.slice(1,-1).split(', ').map(Number),'Rotasi');
+  }else{
+    const p=fmt(x*k,y*k);prompt=`Titik D${fmt(x,y)} didilatasi dengan pusat O(0,0) dan faktor skala ${k}. Koordinat D′ adalah …`;answer=p;explain=`Kalikan kedua koordinat dengan ${k}: (${x}×${k}, ${y}×${k}) = ${p}.`;diagram=svgPoint(x,y,x*k,y*k,'Dilatasi');
+  }
+  const wrong=new Set();while(wrong.size<3){let wx=x+rand(-5,5),wy=y+rand(-5,5),v=fmt(wx,wy);if(v!==answer)wrong.add(v)}
+  return {type,prompt,answer,explain,diagram,options:shuffle([answer,...wrong])};
+}
+function shuffle(a){return a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+function svgPoint(x1,y1,x2,y2,label){
+  const X=n=>165+n*13,Y=n=>65-n*10;
+  return `<svg viewBox="0 0 330 130" role="img" aria-label="Ilustrasi bidang koordinat"><defs><pattern id="grid" width="13" height="10" patternUnits="userSpaceOnUse"><path d="M 13 0 L 0 0 0 10" fill="none" stroke="#e7def2" stroke-width="1"/></pattern></defs><rect x="8" y="5" width="314" height="120" rx="8" fill="url(#grid)"/><path d="M8 65H322 M165 5V125" stroke="#a99abf" stroke-width="1.5"/><path d="M316 61l6 4-6 4 M161 11l4-6 4 6" fill="none" stroke="#a99abf"/><line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="#ad91d8" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="${X(x1)}" cy="${Y(y1)}" r="5" fill="#f0a4c4"/><circle cx="${X(x2)}" cy="${Y(y2)}" r="5" fill="#82cbb5"/><text x="${X(x1)+7}" y="${Y(y1)-7}" font-size="10" fill="#9b5d80">A</text><text x="${X(x2)+7}" y="${Y(y2)-7}" font-size="10" fill="#438b75">A′</text><text x="12" y="18" font-size="9" fill="#998eaa">${label}</text></svg>`;
+}
+function getScores(){try{return JSON.parse(localStorage.getItem('transformHuntScores')||'[]')}catch(e){return []}}
+function saveScore(entry){let s=getScores();s.push(entry);s.sort((a,b)=>b.score-a.score);s=s.slice(0,5);localStorage.setItem('transformHuntScores',JSON.stringify(s));return s}
+function renderScores(id){let s=getScores();$(id).innerHTML=s.length?s.map((v,i)=>`<div class="score-row"><span>${i+1}. ${escapeHtml(v.name)}</span><b>${v.score} poin</b></div>`).join(''):'<p class="small">Belum ada rekor. Jadilah yang pertama!</p>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function show(id){['home','game','finish'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function start(){player=$('playerName').value.trim().slice(0,18)||'Pemain';questions=shuffle(Array.from({length:TOTAL},makeQuestion));index=0;score=0;correct=0;streak=0;show('game');$('playerLabel').textContent=player;renderQuestion()}
+function renderQuestion(){answered=false;let q=questions[index];$('score').textContent=score;$('number').textContent=`${index+1}/${TOTAL}`;$('streak').textContent=streak;$('progressBar').style.width=`${index/TOTAL*100}%`;$('topic').textContent=topics[q.type].toUpperCase();$('question').textContent=q.prompt;$('diagram').innerHTML=q.diagram;$('feedback').textContent='';$('feedback').className='feedback';$('hint').textContent='Pilih satu jawaban yang paling tepat.';$('nextBtn').disabled=true;$('nextBtn').textContent=index===TOTAL-1?'Lihat hasil →':'Soal berikutnya →';$('answers').innerHTML='';q.options.forEach(opt=>{let b=document.createElement('button');b.className='answer';b.textContent=opt;b.onclick=()=>choose(opt,b);$('answers').appendChild(b)})}
+function choose(opt,button){if(answered)return;answered=true;let q=questions[index],good=opt===q.answer;document.querySelectorAll('.answer').forEach(b=>{b.disabled=true;if(b.textContent===q.answer)b.classList.add('correct')});if(good){correct++;streak++;score+=100+Math.min(streak-1,5)*10;$('feedback').textContent='Benar! +'+(100+Math.min(streak-1,5)*10)+' poin';$('feedback').className='feedback good'}else{streak=0;button.classList.add('wrong');$('feedback').textContent='Belum tepat. '+q.explain;$('feedback').className='feedback bad'}$('score').textContent=score;$('streak').textContent=streak;$('progressBar').style.width=`${(index+1)/TOTAL*100}%`;$('nextBtn').disabled=false}
+function finish(){let records=saveScore({name:player,score,correct,date:new Date().toISOString()});let best=records[0]?.score||score;$('resultTitle').textContent=correct>=8?'Hebat, pemburu transformasi!':correct>=5?'Bagus! Terus berlatih!':'Jangan menyerah!';$('resultText').textContent=`${player}, kamu menjawab ${correct} dari ${TOTAL} soal dengan benar. ${correct===TOTAL?'Sempurna!': 'Coba lagi untuk meningkatkan skor kamu.'}`;$('finalScore').textContent=score;$('finalCorrect').textContent=`${correct}/${TOTAL}`;$('finalBest').textContent=best;renderScores('finalScores');show('finish')}
+$('startBtn').onclick=start;$('nextBtn').onclick=()=>{if(index<TOTAL-1){index++;renderQuestion()}else finish()};$('againBtn').onclick=start;$('homeBtn').onclick=()=>{renderScores('homeScores');show('home')};$('playerName').addEventListener('keydown',e=>{if(e.key==='Enter')start()});renderScores('homeScores');
+</script>
+</body>
+</html>
